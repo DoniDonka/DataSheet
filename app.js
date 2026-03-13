@@ -22,12 +22,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY_HERE",
-  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID",
+  apiKey: "AIzaSyDlZUn28ruQHrTHa-o1LxZw_s54NK5e114",
+  authDomain: "datasheet-eac3b.firebaseapp.com",
+  projectId: "datasheet-eac3b",
+  storageBucket: "datasheet-eac3b.firebasestorage.app",
+  messagingSenderId: "428931862432",
+  appId: "1:428931862432:web:ff2f99bbe9227003869ec5",
+  measurementId: "G-K1J141N8BL"
 };
 
 const app = initializeApp(firebaseConfig);
