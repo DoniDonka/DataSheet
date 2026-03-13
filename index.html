@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabSheet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>LabSheet</h1>
+        <p class="subtitle">Classroom computer and charging tracker</p>
+      </div>
+      <div class="session-box">
+        <span id="sessionRoleBadge" class="role-badge role-guest">Guest</span>
+        <span id="sessionEmail" class="session-email">Read only</span>
+      </div>
+    </header>
+
+    <section class="auth-panel card">
+      <div class="auth-left">
+        <h2>Access</h2>
+        <p>Guests can view everything. Signed-in staff can add, edit, and remove data.</p>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-actions">
+          <button id="guestBtn" class="secondary-btn">Continue as Guest</button>
+          <button id="logoutBtn" class="danger-btn hidden">Log Out</button>
+        </div>
+
+        <div class="auth-form-grid">
+          <input id="emailInput" type="email" placeholder="Staff email" autocomplete="email" />
+          <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password" />
+          <button id="loginBtn" class="primary-btn">Log In</button>
+          <button id="registerBtn" class="secondary-btn">Register</button>
+        </div>
+
+        <p id="authStatus" class="status-text"></p>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="card stat-card">
+        <span>Total Computers</span>
+        <strong id="totalComputersStat">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span>Charging Cables</span>
+        <strong id="chargingCablesStat">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span>Students Today</span>
+        <strong id="studentsTodayStat">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span>Charged / Not Charged</span>
+        <strong><span id="chargedCountStat">0</span> / <span id="notChargedCountStat">0</span></strong>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2>Room Stats</h2>
+            <p>Quick editable counters for the day.</p>
+          </div>
+          <span id="statsEditBadge" class="mini-badge">Read only</span>
+        </div>
+
+        <div class="form-grid two-up">
+          <label>
+            <span>Total computers</span>
+            <input id="totalComputersInput" type="number" min="0" value="0" />
+          </label>
+          <label>
+            <span>Charging cables</span>
+            <input id="chargingCablesInput" type="number" min="0" value="0" />
+          </label>
+          <label>
+            <span>Students today</span>
+            <input id="studentsTodayInput" type="number" min="0" value="0" />
+          </label>
+        </div>
+
+        <div class="inline-actions">
+          <button id="saveStatsBtn" class="primary-btn">Save Stats</button>
+        </div>
+        <p id="statsStatus" class="status-text"></p>
+      </div>
+
+      <div class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2>Add Computer</h2>
+            <p>Create a device entry with name and charge status.</p>
+          </div>
+          <span id="computerEditBadge" class="mini-badge">Read only</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Computer number</span>
+            <input id="computerNumberInput" type="number" min="1" placeholder="1" />
+          </label>
+          <label>
+            <span>Computer name</span>
+            <input id="computerNameInput" type="text" placeholder="Dell 1" />
+          </label>
+          <label>
+            <span>Assigned student / name</span>
+            <input id="computerAssignedToInput" type="text" placeholder="Optional" />
+          </label>
+          <label>
+            <span>Charged?</span>
+            <select id="computerChargedInput">
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+          <label class="full-width">
+            <span>Notes</span>
+            <input id="computerNotesInput" type="text" placeholder="Optional notes" />
+          </label>
+        </div>
+
+        <div class="inline-actions">
+          <button id="addComputerBtn" class="primary-btn">Add Computer</button>
+        </div>
+        <p id="computerStatus" class="status-text"></p>
+      </div>
+    </section>
+
+    <section class="card section-card">
+      <div class="section-head list-head">
+        <div>
+          <h2>Computers</h2>
+          <p>Live sheet view of all devices.</p>
+        </div>
+        <input id="searchInput" type="text" placeholder="Search computer or student name" class="search-input" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Assigned To</th>
+              <th>Charged</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="computersTableBody">
+            <tr>
+              <td colspan="6" class="empty-cell">No computers yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
